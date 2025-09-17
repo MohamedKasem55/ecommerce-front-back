@@ -1,0 +1,341 @@
+.products-page {
+  padding: 20px 0;
+  min-height: 100vh;
+  background: var(--background-color, #f7fafc);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.products-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: 24px;
+  gap: 20px;
+}
+
+.header-content h1 {
+  margin: 0 0 8px 0;
+  font-size: 2rem;
+  font-weight: 700;
+  color: var(--text-primary, #2d3748);
+}
+
+.results-count {
+  font-size: 0.875rem;
+  color: var(--text-secondary, #4a5568);
+}
+
+.filter-toggle-btn {
+  display: none;
+  background: var(--primary-color, #3182ce);
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.2s;
+  white-space: nowrap;
+}
+
+.filter-toggle-btn:hover {
+  background: var(--primary-hover, #2c5aa0);
+}
+
+.products-content {
+  display: flex;
+  gap: 24px;
+  align-items: flex-start;
+}
+
+.filters-desktop {
+  flex-shrink: 0;
+}
+
+.products-main {
+  flex: 1;
+  min-width: 0;
+}
+
+.products-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 24px;
+  margin-bottom: 32px;
+}
+
+.loading-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 20px;
+  text-align: center;
+}
+
+.loading-spinner {
+  width: 40px;
+  height: 40px;
+  border: 4px solid var(--border-color, #e1e5e9);
+  border-top: 4px solid var(--primary-color, #3182ce);
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+  margin-bottom: 16px;
+}
+
+@keyframes spin {
+  0% { transform: rotate(0deg); }
+  100% { transform: rotate(360deg); }
+}
+
+.loading-container p {
+  color: var(--text-secondary, #4a5568);
+  margin: 0;
+}
+
+.error-container {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.error-container h2 {
+  color: var(--text-primary, #2d3748);
+  margin: 0 0 12px 0;
+}
+
+.error-container p {
+  color: var(--text-secondary, #4a5568);
+  margin: 0 0 24px 0;
+}
+
+.retry-btn {
+  background: var(--primary-color, #3182ce);
+  color: white;
+  border: none;
+  padding: 12px 24px;
+  border-radius: 6px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: background-color 0.2s;
+}
+
+.retry-btn:hover {
+  background: var(--primary-hover, #2c5aa0);
+}
+
+.no-products {
+  text-align: center;
+  padding: 60px 20px;
+}
+
+.no-products h3 {
+  color: var(--text-primary, #2d3748);
+  margin: 0 0 12px 0;
+  font-size: 1.5rem;
+}
+
+.no-products p {
+  color: var(--text-secondary, #4a5568);
+  margin: 0 0 24px 0;
+}
+
+.reset-btn {
+  background: none;
+  color: var(--primary-color, #3182ce);
+  border: 2px solid var(--primary-color, #3182ce);
+  padding: 10px 20px;
+  border-radius: 6px;
+  font-size: 0.875rem;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.reset-btn:hover {
+  background: var(--primary-color, #3182ce);
+  color: white;
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  margin-top: 32px;
+}
+
+.pagination-btn {
+  min-width: 40px;
+  height: 40px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid var(--border-color, #e1e5e9);
+  background: var(--card-background, #ffffff);
+  color: var(--text-secondary, #4a5568);
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.pagination-btn:hover {
+  border-color: var(--primary-color, #3182ce);
+  color: var(--primary-color, #3182ce);
+}
+
+.pagination-btn.active {
+  background: var(--primary-color, #3182ce);
+  border-color: var(--primary-color, #3182ce);
+  color: white;
+}
+
+/* Mobile Filter Overlay */
+.filter-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: rgba(0, 0, 0, 0.5);
+  z-index: 1000;
+  padding: 20px;
+  overflow-y: auto;
+}
+
+.filter-modal {
+  background: var(--card-background, #ffffff);
+  border-radius: 8px;
+  max-width: 400px;
+  margin: 0 auto;
+  position: relative;
+}
+
+.close-filters-btn {
+  position: sticky;
+  bottom: 0;
+  width: 100%;
+  background: var(--primary-color, #3182ce);
+  color: white;
+  border: none;
+  padding: 16px;
+  font-size: 1rem;
+  font-weight: 500;
+  cursor: pointer;
+  border-radius: 0 0 8px 8px;
+}
+
+/* Dark theme support */
+[data-theme="dark"] .products-page {
+  --background-color: #1a202c;
+  --card-background: #2d3748;
+  --border-color: #4a5568;
+  --text-primary: #f7fafc;
+  --text-secondary: #a0aec0;
+  --primary-color: #63b3ed;
+  --primary-hover: #4299e1;
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .products-header {
+    flex-direction: column;
+    gap: 16px;
+  }
+
+  .filter-toggle-btn {
+    display: block;
+    align-self: stretch;
+  }
+
+  .products-content {
+    flex-direction: column;
+    gap: 0;
+  }
+
+  .filters-desktop {
+    display: none;
+  }
+
+  .filter-overlay {
+    display: flex;
+    align-items: flex-start;
+    padding-top: 60px;
+  }
+
+  .products-grid {
+    grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+    gap: 16px;
+  }
+
+  .header-content h1 {
+    font-size: 1.5rem;
+  }
+
+  .pagination {
+    gap: 4px;
+  }
+
+  .pagination-btn {
+    min-width: 36px;
+    height: 36px;
+    font-size: 0.75rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .products-grid {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .container {
+    padding: 0 12px;
+  }
+
+  .header-content h1 {
+    font-size: 1.25rem;
+  }
+}
+
+/* Product Card responsive adjustments */
+@media (max-width: 1024px) {
+  .products-grid {
+    grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  }
+}
+
+/* Loading state improvements */
+.loading-container p {
+  font-size: 1rem;
+  font-weight: 500;
+}
+
+/* Better focus states for accessibility */
+.pagination-btn:focus,
+.filter-toggle-btn:focus,
+.retry-btn:focus,
+.reset-btn:focus {
+  outline: 2px solid var(--primary-color, #3182ce);
+  outline-offset: 2px;
+}
+
+/* Smooth transitions */
+.products-grid,
+.loading-container,
+.no-products,
+.error-container {
+  transition: opacity 0.2s ease-in-out;
+}
